@@ -1,35 +1,41 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
-
-#pragma region Suits
 
 const int SUIT_CLUBS = 0;
 const int SUIT_DIAMONDS = 1;
 const int SUIT_HEARTS = 2;
 const int SUIT_SPADES = 3;
 
-#pragma endregion
+const int CARD_SUIT_DIVIDER = 100;
+
+const int MIN_NUMBER_RANK = 1;
+const int MAX_NUMBER_RANK = 10;
+const int MIN_FACE_RANK = 11;
+const int MAX_FACE_RANK = 13;
+
+const string SUIT_NAMES[] = { "clubs", "diamonds", "hearts", "spades" };
+const string RANK_NAMES[] = { "", "Ace", "Two", "Three", "Four", "Five", "Six", "Seven",
+	"Eight", "Nine", "Ten", "Jack", "Queen", "King" };
+
 
 vector<int> makeDeck() {
 	vector<int> deck;
 
-	for (int rank = 1; rank <= 10; rank++)
+	for (int rank = MIN_NUMBER_RANK; rank <= MAX_NUMBER_RANK; rank++)
 	{
-		int card = SUIT_HEARTS * 100 + rank;
-
-		deck.push_back(card);
+		deck.push_back(SUIT_HEARTS * CARD_SUIT_DIVIDER + rank);
 	}
 
 	for (int suit = SUIT_CLUBS; suit <= SUIT_SPADES; suit++)
 	{
-		for (int rank = 11; rank <= 13; rank++)
+		for (int rank = MIN_FACE_RANK; rank <= MAX_FACE_RANK; rank++)
 		{
-			int card = suit * 100 + rank;
-
-			deck.push_back(card);
+			deck.push_back(suit * CARD_SUIT_DIVIDER + rank);
 		}
 	}
 
@@ -37,87 +43,45 @@ vector<int> makeDeck() {
 }
 
 string findRank(int rank) {
-	string result = "";
+	return RANK_NAMES[rank];
+}
 
-	switch (rank)
-	{
-	case 1:
-		result = "Ace";
-		break;
-	case 2:
-		result = "Two";
-		break;
-	case 3:
-		result = "Three";
-		break;
-	case 4:
-		result = "Four";
-		break;
-	case 5:
-		result = "Five";
-		break;
-	case 6:
-		result = "Six";
-		break;
-	case 7:
-		result = "Seven";
-		break;
-	case 8:
-		result = "Eight";
-		break;
-	case 9:
-		result = "Nine";
-		break;
-	case 10:
-		result = "Ten";
-		break;
-	case 11:
-		result = "Jack";
-		break;
-	case 12:
-		result = "Queen";
-		break;
-	case 13:
-		result = "King";
-		break;
-	}
-
-	return result;
+string cardName(int card) {
+	int suit = card / CARD_SUIT_DIVIDER;
+	int rank = card % CARD_SUIT_DIVIDER;
+	return findRank(rank) + " of " + SUIT_NAMES[suit];
 }
 
 void printCard(int card) {
-	int suit = card / 100;
-	int rank = card % 100;
+	cout << cardName(card);
+}
 
-	string result = "";
-	string rankWord = findRank(rank);
-
-	if (suit == SUIT_CLUBS)
+void shuffleDeck(vector<int>& deck) {
+	for (int i = deck.size() - 1; i > 0; i--)
 	{
-		result = rankWord + " of clubs";
+		int randomIndex = rand() % (i + 1);
+		
+		int temp = deck[i];
+		deck[i] = deck[randomIndex];
+		deck[randomIndex] = temp;
 	}
-	else if (suit == SUIT_DIAMONDS)
-	{
-		result = rankWord + " of diamonds";
-	}
-	else if (suit == SUIT_HEARTS)
-	{
-		result = rankWord + " of hearts";
-	}
-	else if (suit == SUIT_SPADES)
-	{
-		result = rankWord + " of spades";
-	}
-
-	cout << result;
 }
 
 int main()
 {
-	//TEST IF ALL 22 CARDS ARE CREATED CORRECTLY
+	srand(time(nullptr));
+
 	vector<int> deck = makeDeck(); 
 	cout << "Cards: " << deck.size() << "\n";
 	for (int i = 0; i < deck.size(); i++)
+	{
+		printCard(deck[i]);
+		cout << "\n";
+	}
+
+	shuffleDeck(deck);
+	cout << "Cards Shuffled: " << deck.size() << "\n";
+	for (size_t i = 0; i < deck.size(); i++)
 	{
 		printCard(deck[i]);
 		cout << "\n";
