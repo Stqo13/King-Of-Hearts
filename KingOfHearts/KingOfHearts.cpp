@@ -67,11 +67,42 @@ void shuffleDeck(vector<int>& deck) {
 	}
 }
 
+bool isFaceCard(int card) {
+	int rank = card % CARD_SUIT_DIVIDER;
+	return rank >= MIN_FACE_RANK;
+}
+
+void takeHiddenCards(vector<int>& deck, int& hiddenFace, int& hiddenNumber) {
+	for (size_t i = 0; i < deck.size(); i++)
+	{
+		if (isFaceCard(deck[i]))
+		{
+			hiddenFace = deck[i];
+			deck.erase(deck.begin() + i);
+
+			break;
+		}
+	}
+
+	for (size_t i = 0; i < deck.size(); i++)
+	{
+		if (!isFaceCard(deck[i]))
+		{
+			hiddenNumber = deck[i];
+			deck.erase(deck.begin() + i);
+
+			break;
+		}
+	}
+}
+
 int main()
 {
 	srand(time(nullptr));
 
-	vector<int> deck = makeDeck(); 
+
+	//TESTS
+	/*vector<int> deck = makeDeck();
 	cout << "Cards: " << deck.size() << "\n";
 	for (int i = 0; i < deck.size(); i++)
 	{
@@ -86,4 +117,12 @@ int main()
 		printCard(deck[i]);
 		cout << "\n";
 	}
+
+	int hiddenFace = 0;
+	int hiddenNumber = 0;
+
+	takeHiddenCards(deck, hiddenFace, hiddenNumber);
+
+	cout << "Deck size: " << deck.size() << "\n";   // should be 20
+	cout << "Hidden: " << cardName(hiddenFace) << " and " << cardName(hiddenNumber) << "\n";*/
 }
